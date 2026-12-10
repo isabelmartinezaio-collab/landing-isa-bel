@@ -2,7 +2,7 @@
 
 Las páginas de este repositorio se publican en WordPress como bloques HTML completos.
 
-- `build.py` convierte `index.html` y `asistencia-virtual.html` al formato de WordPress
+- `build.py` convierte `index.html` y `digitalizacion.html` al formato de WordPress
   (rutas de imágenes a la biblioteca de medios, enlaces internos a las URLs del sitio).
   Uso: `python3 wordpress/build.py <carpeta-de-salida>`
 
@@ -11,7 +11,7 @@ Las páginas de este repositorio se publican en WordPress como bloques HTML comp
 | Elemento | ID | Estado |
 |---|---|---|
 | Página «Vender para comprar» (`/vender-para-comprar/`) | 673 | Borrador |
-| Página «Asistencia virtual» (`/asistencia-virtual/`) | 672 | Borrador |
+| Página «Digitalización» (`/digitalizacion/`) | 672 | Borrador |
 | Plantilla «Isa Bel · página completa» (`isabel-landing`) | coachava//isabel-landing | Activa |
 | Logo, foto portada, foto documentación, foto teléfono | 667, 668, 669, 670 | Biblioteca de medios |
 

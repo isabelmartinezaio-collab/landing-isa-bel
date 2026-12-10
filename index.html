@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vender para comprar · Isa Bel</title>
-<meta name="description" content="Vende tu casa y compra la siguiente sin quedarte a medias. Valoración gratuita y hoja de ruta con Isabel, agente inmobiliaria online.">
+<meta name="description" content="Vende tu casa y compra la siguiente sin quedarte a medias. Estudio de tu caso y hoja de ruta con Isabel, agente inmobiliaria online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Questrial&display=swap" rel="stylesheet">
@@ -112,7 +112,8 @@ ol.steps p{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
 .dos li{display:flex;gap:14px;font-size:18px;line-height:1.5;color:var(--ink)}
 .dos li svg{flex-shrink:0;margin-top:2px}
 
-.valor{background:var(--sage-l);display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:80px;align-items:start}
+.valor{background:var(--sage-l);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:80px;align-items:start}
+.contacto-box a{overflow-wrap:anywhere}
 .valor .left{display:flex;flex-direction:column;gap:24px}
 .valor .left ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 .valor .left li{display:flex;gap:14px;font-size:18px;line-height:1.5}
@@ -206,6 +207,41 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
 .vp-photo{position:relative;min-height:340px}
 .vp-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:24px}
 @media (max-width:1024px){.vp-grid{grid-template-columns:minmax(0,1fr)}.vp-photo{min-height:300px}}
+
+/* menú desplegable (botón dorado) */
+.menu{position:relative}
+.menu summary{list-style:none;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:16px;cursor:pointer;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::marker{content:""}
+.menu summary .chev{transition:transform .2s}
+.menu[open] summary .chev{transform:rotate(180deg)}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(59,49,42,.16);padding:10px;display:flex;flex-direction:column;z-index:30}
+.menu-panel a{display:block;padding:12px 16px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:16px;line-height:1.3}
+.menu-panel a:hover,.menu-panel a:focus-visible{background:var(--sage-l);color:var(--ink)}
+.menu-panel a[aria-current]{color:var(--clay)}
+.menu-panel hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+/* nada se sale de su sitio */
+.lead,p,li,h1,h2,h3,a,span,label{overflow-wrap:break-word}
+.btn{max-width:100%;text-align:center;line-height:1.2}
+
+/* hero en portátiles medianos: texto y hoja de ruta a la izquierda, foto a la derecha */
+@media (max-width:1240px) and (min-width:1025px){
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto auto;column-gap:48px;row-gap:32px}
+  .hero > div:first-child{grid-column:1;grid-row:1}
+  .roadmap-col{grid-column:1;grid-row:2;align-self:start;max-width:520px}
+  .visual{grid-column:2;grid-row:1 / span 2;height:100%;min-height:600px}
+}
+@media (max-width:1024px){.motivos{grid-template-columns:1fr 1fr!important}}
+@media (max-width:720px){.motivos{grid-template-columns:1fr!important;gap:28px!important}}
+.brand .name,.script{line-height:1.2}
+@media (max-width:1280px){.valor{grid-template-columns:minmax(0,1fr);gap:48px}.form-card{max-width:640px}}
+
+@media (max-width:720px){
+  header.top{flex-wrap:nowrap!important;padding:14px 20px!important}
+  nav.main{width:auto!important}
+  header.top .brand img{height:60px!important}
+  .menu-panel{max-width:calc(100vw - 40px)}
+}
 </style>
 </head>
 <body>
@@ -213,10 +249,16 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
 <header class="top">
   <a class="brand" href="#inicio" aria-label="Isa Bel, ir al inicio"><img src="img/logo-isa-bel.png" alt="Isa Bel. Rumbo claro. Trato cercano." style="height:84px;width:auto;display:block"></a>
   <nav class="main" aria-label="Principal">
-    <a href="#metodo">El método</a>
-    <a href="#pasos">Cómo trabajo</a>
-    <a href="#faq">Preguntas</a>
-    <a class="cta" href="asistencia-virtual.html">Asistencia virtual</a>
+    <details class="menu">
+      <summary aria-label="Abrir el menú">Menú <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="menu-panel">
+        <a href="#metodo">El método</a>
+        <a href="#pasos">Cómo trabajo</a>
+        <a href="#faq">Preguntas</a>
+        <hr>
+        <a href="digitalizacion.html">Digitalización</a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -225,7 +267,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     <h1>Vende tu casa y compra la siguiente sin quedarte a medias.</h1>
     <p class="lead">Coordino tu venta y tu compra como una sola operación, con un calendario claro desde el primer día. Para familias que necesitan más espacio, un ascensor o vivir más cerca de todo.</p>
     <div class="btns">
-      <a class="btn btn-gold" href="#valoracion">Quiero mi valoración gratuita</a>
+      <a class="btn btn-gold" href="#hoja-de-ruta">Quiero mi hoja de ruta</a>
       <a class="btn btn-ghost" href="#metodo">Ver cómo trabajo</a>
     </div>
     <p class="small">Sin compromiso. Hablas directamente conmigo, Isabel.</p>
@@ -306,7 +348,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
   </div>
   <div class="dark-band">
     <p>Por eso lo primero que hago siempre es el calendario de la operación completa: qué va primero, qué depende de qué y cuándo. No son dos procesos sueltos. Es una sola hoja de ruta.</p>
-    <a class="btn btn-gold" href="#valoracion" style="flex-shrink:0">Quiero mi hoja de ruta</a>
+    <a class="btn btn-gold" href="#hoja-de-ruta" style="flex-shrink:0">Quiero mi hoja de ruta</a>
   </div>
 </section>
 
@@ -343,7 +385,6 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     <h2 class="h2">Soy Isabel</h2>
     <p>Llevo años en el sector inmobiliario y empecé por algo muy simple: el trato con la gente. Después de acompañar de cerca a muchas familias que vendían su casa para comprar otra mejor, con los nervios, las prisas y la sensación de no saber en qué punto estaban, decidí hacerlo de otra manera: con más cercanía, más criterio y menos escaparate.</p>
     <p>Trabajo como agente inmobiliaria online en toda España y formo parte de la Red Inmobiliaria Colaborativa del grupo Agente Inmobiliario Online. Colaboro con agentes que trabajan con la misma honestidad, para que tu casa llegue a más compradores y tu próxima vivienda no dependa de una sola zona.</p>
-    <span class="sign">Isabel</span>
   </div>
 </section>
 
@@ -405,10 +446,10 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
   </div>
 </section>
 
-<section id="valoracion" class="sec valor">
+<section id="hoja-de-ruta" class="sec valor">
   <div class="left">
-    <h2 class="h2">Tu valoración gratuita y tu hoja de ruta</h2>
-    <p class="lead" style="margin:0">Una valoración honesta, con datos reales. Cuéntame en qué punto estás y te contesto personalmente para concertar una primera conversación, sin compromiso.</p>
+    <h2 class="h2">El estudio de tu caso y tu hoja de ruta</h2>
+    <p class="lead" style="margin:0">Un estudio honesto de tu caso, con datos reales. Cuéntame en qué punto estás y te contesto personalmente para concertar una primera conversación, sin compromiso.</p>
     <ul>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Un precio de salida realista, explicado con operaciones comparables de tu zona.</span></li>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>El calendario de tu venta y tu compra, coordinado desde el principio.</span></li>
@@ -451,7 +492,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
           <label for="f-consent">He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Autorizo que Isabel Martínez Zugazaga trate mis datos personales para responder a mi consulta sobre la compra o venta de vivienda. Puedo retirar este consentimiento en cualquier momento.</label>
         </div>
         <p id="msg" class="msg" role="status" aria-live="polite"></p>
-        <button id="submit-btn" class="submit" type="submit">Pedir mi valoración gratuita</button>
+        <button id="submit-btn" class="submit" type="submit">Quiero mi hoja de ruta</button>
         <p class="legal-small">Responsable: Isabel Martínez Zugazaga (NIF 30657388K). Finalidad: atender tu solicitud. Legitimación: tu consentimiento. Derechos: acceso, rectificación, supresión y resto de derechos escribiendo a isabelmartinez.aio@gmail.com.</p>
       </form>
     </div>
@@ -471,7 +512,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     <div class="q"><h3>¿Y si todavía no he encontrado mi próxima casa?</h3><p>Es lo más habitual. Empezamos por la valoración y la hoja de ruta, y te acompaño en la búsqueda para que las dos operaciones encajen.</p></div>
     <div class="q"><h3>¿Mi casa solo la vas a mover tú?</h3><p>No. Colaboro con agentes de la Red Inmobiliaria Colaborativa y, si en tu zona no hay ninguno, me dirijo directamente a las agencias de allí. La diferencia es que tú vas de la mano conmigo, no con quince agencias: soy tu representante y la única persona que habla con colaboradores y agencias. Al firmar el encargo de venta activo además la campaña propia en redes, con la publicidad a mi cargo.</p></div>
     <div class="q"><h3>¿Y si me dices que no me compensa vender ahora?</h3><p>Te lo diré igual, con datos. Mi trabajo es defender tu interés, no cerrar rápido.</p></div>
-    <div class="q"><h3>¿La valoración es una tasación oficial?</h3><p>No. Es una valoración gratuita basada en comparables reales de mercado. La tasación oficial para la hipoteca la hace una sociedad de tasación homologada.</p></div>
+    <div class="q"><h3>¿La valoración es una tasación oficial?</h3><p>No. Es una valoración basada en comparables reales de mercado. La tasación oficial para la hipoteca la hace una sociedad de tasación homologada.</p></div>
     <div class="q"><h3>¿Trabajas en toda España?</h3><p>Sí. Trabajo online y, allí donde haga falta estar en persona, colaboro con agentes de la Red Inmobiliaria Colaborativa que trabajan con la misma honestidad.</p></div>
   </div>
 </section>
@@ -483,7 +524,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
       <p>Si estás pensando en vender para comprar, escríbeme y lo vemos con calma, sin compromiso.</p>
     </div>
     <div class="btns">
-      <a class="btn btn-gold" href="#valoracion">Pide tu valoración gratuita</a>
+      <a class="btn btn-gold" href="#hoja-de-ruta">Quiero mi hoja de ruta</a>
       <a class="btn btn-sage" href="https://wa.me/34688761876?text=Hola%20Isabel%2C%20quiero%20informaci%C3%B3n%20para%20vender%20mi%20casa%20y%20comprar%20otra." target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
@@ -494,7 +535,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     </div>
     <p>Isa Bel, agente inmobiliaria online en toda España. Colaboro con la Red Inmobiliaria Colaborativa de Agente Inmobiliario Online.</p>
     <nav aria-label="Información legal">
-      <a href="asistencia-virtual.html">Asistencia virtual para empresas</a>
+      <a href="digitalizacion.html">Digitalización para empresas</a>
       <a href="aviso-legal.html">Aviso legal</a>
       <a href="privacidad.html">Privacidad</a>
     </nav>
@@ -563,7 +604,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
       show('No se ha podido enviar. Inténtalo de nuevo o escríbeme por WhatsApp.', 'err');
     }).finally(function () {
       btn.disabled = false;
-      btn.textContent = 'Pedir mi valoración gratuita';
+      btn.textContent = 'Quiero mi hoja de ruta';
     });
   });
 
@@ -571,6 +612,18 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     document.getElementById('thanks').classList.remove('show');
     document.getElementById('form-wrap').classList.remove('hide');
   });
+})();
+</script>
+
+<script>
+(function () {
+  var menu = document.querySelector('details.menu');
+  if (!menu) return;
+  menu.querySelectorAll('.menu-panel a').forEach(function (a) {
+    a.addEventListener('click', function () { menu.removeAttribute('open'); });
+  });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.removeAttribute('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.removeAttribute('open'); });
 })();
 </script>
 </body>

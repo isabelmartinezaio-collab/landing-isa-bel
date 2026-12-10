@@ -7,7 +7,7 @@ repl = {
  'src="img/isabel-222242.jpg"': f'src="{U}isabel-documentacion.jpg"',
  'src="img/isabel-telefono.webp"': f'src="{U}isabel-telefono.webp"',
  'href="index.html"': 'href="/"',
- 'href="asistencia-virtual.html"': 'href="/asistencia-virtual/"',
+ 'href="digitalizacion.html"': 'href="/digitalizacion/"',
  'href="aviso-legal.html"': 'href="/aviso-legal/"',
  'href="privacidad.html"': 'href="/politica-de-privacidad/"',
 }
@@ -21,7 +21,7 @@ html,body{margin:0!important;padding:0!important}
 .ib-page h1,.ib-page h2,.ib-page h3,.ib-page h4{letter-spacing:normal}
 """
 res = {}
-for f in ["index.html","asistencia-virtual.html"]:
+for f in ["index.html","digitalizacion.html"]:
     s = open(f, encoding="utf-8").read()
     title = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
     desc = re.search(r'<meta name="description" content="(.*?)"', s, re.S).group(1)
