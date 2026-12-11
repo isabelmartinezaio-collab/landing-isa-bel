@@ -142,11 +142,20 @@ ol.steps p{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
 .thanks h3{font-size:26px;line-height:1.3}
 .thanks p{margin:0;font-size:18px;line-height:1.6;color:var(--muted)}
 
-.faq{display:flex;flex-direction:column;gap:52px}
-.faq .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;row-gap:36px}
-.faq .q{display:flex;flex-direction:column;gap:10px;padding-top:24px;border-top:1px solid var(--line)}
-.faq h3{font-size:21px;line-height:1.35}
-.faq p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.faq{display:flex;flex-direction:column;gap:40px}
+.faq-list{max-width:920px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq h3{font-size:21px;line-height:1.35;color:var(--ink);transition:color .2s}
+.faq summary:hover h3{color:var(--clay)}
+.faq .ico{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);flex-shrink:0;transition:background .25s}
+.faq .ico::before,.faq .ico::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:var(--clay);transform:translate(-50%,-50%)}
+.faq .ico::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s}
+.faq details[open] .ico{background:var(--gold)}
+.faq details[open] .ico::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq details p{margin:0;padding:0 60px 26px 0;font-size:17px;line-height:1.6;color:var(--muted);max-width:780px}
 
 footer{background:var(--ink2);padding:88px 120px 48px;display:flex;flex-direction:column;gap:64px}
 footer .cta-row{display:flex;justify-content:space-between;align-items:flex-end;gap:64px}
@@ -170,7 +179,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
   .roadmap-col{align-self:auto}
   .hero h1{font-size:44px}
   .visual{height:560px}
-  .three,ol.steps,.faq .grid{grid-template-columns:1fr 1fr}
+  .three,ol.steps{grid-template-columns:1fr 1fr}
   .soy{grid-template-columns:1fr;gap:48px}
   .campana,.valor,.dos,.two-cards,.vp-grid{grid-template-columns:1fr}
   .valor{gap:48px}
@@ -190,7 +199,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
   .visual img{position:static;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:bottom}
   .card{position:static;width:auto}
   .btn{height:52px;font-size:17px;padding:0 22px}
-  .two-cards,.dos,.grid2,.three,ol.steps,.faq .grid{grid-template-columns:1fr}
+  .two-cards,.dos,.grid2,.three,ol.steps{grid-template-columns:1fr}
   .three > div{padding:8px 0}
   .three > div + div{padding-left:0;border-left:0;border-top:1px solid var(--gold);padding-top:24px}
   .dark-band{flex-direction:column;align-items:flex-start;padding:28px}
@@ -199,6 +208,8 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
   .soy .pic .bg{height:300px}
   .soy .pic img{width:170px;height:440px}
   footer h2{font-size:38px}
+  .faq h3{font-size:18px}
+  .faq details p{padding-right:0}
   .wa-float{right:16px;bottom:16px;height:52px;font-size:16px;padding:0 18px}
   footer .btns{justify-content:flex-start}
 }
@@ -451,13 +462,14 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     <h2 class="h2">El estudio de tu caso y tu hoja de ruta</h2>
     <p class="lead" style="margin:0">Un estudio honesto de tu caso, con datos reales. Cuéntame en qué punto estás y te contesto personalmente para concertar una primera conversación, sin compromiso.</p>
     <ul>
-      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Un precio de salida realista, explicado con operaciones comparables de tu zona.</span></li>
-      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>El calendario de tu venta y tu compra, coordinado desde el principio.</span></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Qué necesitáis de vuestra próxima casa y con qué plazos os movéis.</span></li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cómo coordinar tu venta y tu compra en una sola hoja de ruta.</span></li>
       <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mi opinión sincera sobre si te compensa vender ahora.</span></li>
     </ul>
     <div class="contacto-box">
-      <p style="margin:0;font-size:16px;color:var(--muted)">¿Prefieres escribirme? Usa el formulario o WhatsApp.</p>
+      <p style="margin:0;font-size:16px;color:var(--muted)">¿Prefieres escribirme o verme por videollamada? Usa el formulario, WhatsApp o elige tú el día y la hora.</p>
       <a class="btn btn-sage" href="https://wa.me/34688761876?text=Hola%20Isabel%2C%20quiero%20informaci%C3%B3n%20para%20vender%20mi%20casa%20y%20comprar%20otra." target="_blank" rel="noopener" style="align-self:flex-start;height:48px;font-size:17px;padding:0 20px;margin:4px 0">Escríbeme por WhatsApp</a>
+      <a class="btn btn-ghost" href="https://calendly.com/isabelmartinez-aio" target="_blank" rel="noopener" style="align-self:flex-start;height:48px;font-size:17px;padding:0 20px;margin:0 0 4px">Reserva una videollamada</a>
       <a href="mailto:isabelmartinez.aio@gmail.com" style="font-size:18px">isabelmartinez.aio@gmail.com</a>
     </div>
   </div>
@@ -499,7 +511,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
     <div id="thanks" class="thanks" aria-live="polite">
       <div style="width:56px;height:56px;border-radius:50%;background:var(--sage-l);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#56716E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3>Recibido. Gracias por contarme tu caso.</h3>
-      <p>Te escribo en cuanto lo vea para buscar un momento y hablar con calma. Si lo prefieres, también puedes escribirme por WhatsApp.</p>
+      <p>Te escribo en cuanto lo vea para buscar un momento y hablar con calma. Si lo prefieres, también puedes escribirme por WhatsApp o <a href="https://calendly.com/isabelmartinez-aio" target="_blank" rel="noopener">reservar directamente una videollamada</a>.</p>
       <button id="again" class="submit" type="button" style="width:auto;height:44px;padding:0 4px;background:transparent;color:var(--clay);text-decoration:underline;font-size:16px">Enviar otra consulta</button>
     </div>
   </div>
@@ -507,13 +519,13 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
 
 <section id="faq" class="sec faq">
   <h2 class="h2">Preguntas frecuentes</h2>
-  <div class="grid">
-    <div class="q"><h3>¿Qué es mejor, vender primero o comprar primero?</h3><p>Depende de tu caso: tu margen económico, si necesitas hipoteca para la nueva y cómo se mueve el mercado en tu zona. Lo decidimos juntos, con el calendario completo delante.</p></div>
-    <div class="q"><h3>¿Y si todavía no he encontrado mi próxima casa?</h3><p>Es lo más habitual. Empezamos por la valoración y la hoja de ruta, y te acompaño en la búsqueda para que las dos operaciones encajen.</p></div>
-    <div class="q"><h3>¿Mi casa solo la vas a mover tú?</h3><p>No. Colaboro con agentes de la Red Inmobiliaria Colaborativa y, si en tu zona no hay ninguno, me dirijo directamente a las agencias de allí. La diferencia es que tú vas de la mano conmigo, no con quince agencias: soy tu representante y la única persona que habla con colaboradores y agencias. Al firmar el encargo de venta activo además la campaña propia en redes, con la publicidad a mi cargo.</p></div>
-    <div class="q"><h3>¿Y si me dices que no me compensa vender ahora?</h3><p>Te lo diré igual, con datos. Mi trabajo es defender tu interés, no cerrar rápido.</p></div>
-    <div class="q"><h3>¿La valoración es una tasación oficial?</h3><p>No. Es una valoración basada en comparables reales de mercado. La tasación oficial para la hipoteca la hace una sociedad de tasación homologada.</p></div>
-    <div class="q"><h3>¿Trabajas en toda España?</h3><p>Sí. Trabajo online y, allí donde haga falta estar en persona, colaboro con agentes de la Red Inmobiliaria Colaborativa que trabajan con la misma honestidad.</p></div>
+  <div class="faq-list">
+    <details><summary><h3>¿Qué es mejor, vender primero o comprar primero?</h3><span class="ico" aria-hidden="true"></span></summary><p>Depende de tu caso: tu margen económico, si necesitas hipoteca para la nueva y cómo se mueve el mercado en tu zona. Lo decidimos juntos, con el calendario completo delante.</p></details>
+    <details><summary><h3>¿Y si todavía no he encontrado mi próxima casa?</h3><span class="ico" aria-hidden="true"></span></summary><p>Es lo más habitual. Empezamos por la valoración y la hoja de ruta, y te acompaño en la búsqueda para que las dos operaciones encajen.</p></details>
+    <details><summary><h3>¿Mi casa solo la vas a mover tú?</h3><span class="ico" aria-hidden="true"></span></summary><p>No. Colaboro con agentes de la Red Inmobiliaria Colaborativa y, si en tu zona no hay ninguno, me dirijo directamente a las agencias de allí. La diferencia es que tú vas de la mano conmigo, no con quince agencias: soy tu representante y la única persona que habla con colaboradores y agencias. Al firmar el encargo de venta activo además la campaña propia en redes, con la publicidad a mi cargo.</p></details>
+    <details><summary><h3>¿Y si me dices que no me compensa vender ahora?</h3><span class="ico" aria-hidden="true"></span></summary><p>Te lo diré igual, con datos. Mi trabajo es defender tu interés, no cerrar rápido.</p></details>
+    <details><summary><h3>¿La valoración es una tasación oficial?</h3><span class="ico" aria-hidden="true"></span></summary><p>No. Es una valoración basada en comparables reales de mercado. La tasación oficial para la hipoteca la hace una sociedad de tasación homologada.</p></details>
+    <details><summary><h3>¿Trabajas en toda España?</h3><span class="ico" aria-hidden="true"></span></summary><p>Sí. Trabajo online y, allí donde haga falta estar en persona, colaboro con agentes de la Red Inmobiliaria Colaborativa que trabajan con la misma honestidad.</p></details>
   </div>
 </section>
 
@@ -601,7 +613,7 @@ footer .brand .name{color:#fff}footer .brand .slogan{color:#D9CFC6}
       document.getElementById('form-wrap').classList.add('hide');
       document.getElementById('thanks').classList.add('show');
     }).catch(function () {
-      show('No se ha podido enviar. Inténtalo de nuevo o escríbeme por WhatsApp.', 'err');
+      show('No se ha podido enviar tu consulta. Vuelve a intentarlo en unos minutos o escríbeme por WhatsApp al 688 761 876.', 'err');
     }).finally(function () {
       btn.disabled = false;
       btn.textContent = 'Quiero mi hoja de ruta';
