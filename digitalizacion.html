@@ -208,6 +208,12 @@ footer .mail{color:#fff;font-size:18px}
 .menu-panel a:hover,.menu-panel a:focus-visible{background:var(--sage-l);color:var(--ink)}
 .menu-panel a[aria-current]{color:var(--clay)}
 .menu-panel hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+
+/* pie: logo y correo siempre dentro de su sitio */
+footer .bottom > *{min-width:0;max-width:100%}
+footer .logo-pill{align-self:flex-start;max-width:100%;overflow:hidden;line-height:0}
+footer .logo-pill img{width:116px!important;height:56px!important;max-width:100%!important;object-fit:contain;contain-intrinsic-size:auto!important}
+footer .mail{color:#fff!important;font-size:17px;line-height:1.4;overflow-wrap:anywhere;word-break:break-word;max-width:100%;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 /* nada se sale de su sitio */
 .lead,p,li,h1,h2,h3,a,span,label{overflow-wrap:break-word}
 .btn{max-width:100%;text-align:center;line-height:1.2}
@@ -223,7 +229,7 @@ footer .mail{color:#fff;font-size:18px}
 <body>
 
 <header class="top">
-  <a class="brand" href="index.html" aria-label="Isa Bel, ir a la página principal"><img src="img/logo-isa-bel.png" alt="Isa Bel. Rumbo claro. Trato cercano." style="height:72px;width:auto"></a>
+  <a class="brand" href="index.html" aria-label="Isa Bel, ir a la página principal"><img src="img/logo-isa-bel.png" alt="Isa Bel. Rumbo claro. Trato cercano." width="149" height="72" loading="eager" style="height:72px;width:auto"></a>
   <nav class="main" aria-label="Principal">
     <details class="menu">
       <summary aria-label="Abrir el menú">Menú <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -513,7 +519,7 @@ footer .mail{color:#fff;font-size:18px}
   </div>
   <div class="bottom">
     <div style="display:flex;flex-direction:column;gap:16px">
-      <span class="logo-pill"><img src="img/logo-isa-bel.png" alt="Isa Bel. Rumbo claro. Trato cercano." style="height:56px;width:auto"></span>
+      <span class="logo-pill"><img src="img/logo-isa-bel.png" alt="Isa Bel. Rumbo claro. Trato cercano." width="116" height="56" loading="eager" decoding="async" style="width:116px;height:56px"></span>
       <a class="mail" href="mailto:isabelmartinez.aio@gmail.com">isabelmartinez.aio@gmail.com</a>
     </div>
     <p>Isa Bel, agente inmobiliaria online en toda España y digitalización para pequeñas empresas. Rumbo claro. Trato cercano.</p>
